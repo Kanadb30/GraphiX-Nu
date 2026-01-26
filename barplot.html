@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar Plot - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions">Math Functions</a></li>
+        <li><a href="/barplot" class="active">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Bar Plot</h1>
+      <p class="page-subtitle">Create beautiful bar charts for categorical data. <a href="/docs/barplot" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">View Documentation</a></p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+        <div>
+          <form id="plotForm">
+            <div class="form-group">
+              <label style="display: flex; align-items: center; gap: 12px;">
+                <input type="radio" name="inputMode" value="manual" checked onchange="toggleInputMode()" style="margin: 0;">
+                <span>Manual Input</span>
+              </label>
+            </div>
+
+            <div id="manualMode">
+              <div class="form-group">
+                <label for="categories">Categories (comma-separated)*</label>
+                <input type="text" id="categories" value="A,B,C,D,E" required>
+              </div>
+
+              <div class="form-group">
+                <label for="values">Values (comma-separated)*</label>
+                <input type="text" id="values" value="10,25,15,30,20" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label style="display: flex; align-items: center; gap: 12px;">
+                <input type="radio" name="inputMode" value="file" onchange="toggleInputMode()" style="margin: 0;">
+                <span>Upload Data File</span>
+              </label>
+            </div>
+
+            <div id="fileMode" style="display: none;">
+              <div class="form-group">
+                <label for="data_file">Data File (TXT/CSV)</label>
+                <input type="file" id="data_file" accept=".txt,.csv,.dat">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="title">Plot Title</label>
+              <input type="text" id="title" value="Bar Plot">
+            </div>
+
+            <div class="form-group">
+              <label for="xlabel">X-Axis Label</label>
+              <input type="text" id="xlabel" value="Categories">
+            </div>
+
+            <div class="form-group">
+              <label for="ylabel">Y-Axis Label</label>
+              <input type="text" id="ylabel" value="Values">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="barColor">Bar Color</label>
+                <select id="barColor">
+                  <option value="blue" selected>Blue</option>
+                  <option value="red">Red</option>
+                  <option value="green">Green</option>
+                  <option value="orange">Orange</option>
+                  <option value="purple">Purple</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="orientation">Orientation</label>
+                <select id="orientation">
+                  <option value="vertical" selected>Vertical</option>
+                  <option value="horizontal">Horizontal</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="grid" checked> Show Grid
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="output_type">Output Format</label>
+              <select id="output_type">
+                <option value="pngcairo size 800,600" selected>PNG</option>
+                <option value="pdfcairo size 8in,6in">PDF</option>
+              </select>
+            </div>
+
+            <button type="button" onclick="generatePlot()" style="width: 100%; padding: 12px; margin-top: 20px;">Generate Plot</button>
+          </form>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 16px; color: #1f2937;">Generated GNUplot Code</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <label>GNUplot Script</label>
+              <button type="button" class="copy-btn" onclick="copyCode()">Copy</button>
+            </div>
+            <code id="output_code" style="white-space: pre-wrap; word-wrap: break-word;"># Configure your bar plot settings and click Generate</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="plot-output">
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Generating your plot...</p>
+        </div>
+        <p class="plot-placeholder" id="plot-placeholder">Your plot will appear here after generation</p>
+        <div id="plot-container" style="width: 100%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/barplot.js"></script>
+</body>
+</html>

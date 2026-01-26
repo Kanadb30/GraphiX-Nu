@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathematical Functions Documentation - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions" class="active">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Mathematical Functions Documentation</h1>
+      <p class="page-subtitle"><a href="/math-functions" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">Back to Mathematical Functions</a></p>
+
+      <div style="max-width: 900px;">
+        <div class="docs-section">
+          <h2>Overview</h2>
+          <p>The Mathematical Functions tool visualizes mathematical expressions without requiring data files. Simply enter your function equations, set the X range, and the tool automatically generates sample points and creates a beautiful plot. Perfect for exploring function behavior and creating educational visualizations.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Function Syntax</h2>
+          <p>Use standard mathematical notation for your functions. GNUplot supports all common mathematical operations and functions:</p>
+
+          <h3>Basic Operations</h3>
+          <ul>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">+</code> Addition: <code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">x + 2</code></li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">-</code> Subtraction: <code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">x - 3</code></li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">*</code> Multiplication: <code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">2*x</code></li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">/</code> Division: <code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">x/2</code></li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">**</code> Power: <code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">x**2</code></li>
+          </ul>
+
+          <h3>Trigonometric Functions</h3>
+          <ul>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">sin(x)</code> Sine (radians)</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">cos(x)</code> Cosine (radians)</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">tan(x)</code> Tangent (radians)</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">asin(x)</code> Arcsine</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">acos(x)</code> Arccosine</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">atan(x)</code> Arctangent</li>
+          </ul>
+
+          <h3>Exponential & Logarithmic</h3>
+          <ul>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">exp(x)</code> Exponential (e^x)</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">log(x)</code> Natural logarithm</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">log10(x)</code> Base 10 logarithm</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">sqrt(x)</code> Square root</li>
+          </ul>
+
+          <h3>Other Functions</h3>
+          <ul>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">abs(x)</code> Absolute value</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">floor(x)</code> Floor function</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">ceil(x)</code> Ceiling function</li>
+            <li><code style="background-color: #f3f4f6; padding: 2px 4px; border-radius: 2px;">pi</code> The constant π</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Input Fields</h2>
+          <h3>Function Inputs</h3>
+          <ul>
+            <li><strong>Function 1 (Required):</strong> Your first mathematical expression using variable x</li>
+            <li><strong>Function 2 (Optional):</strong> Second function for comparison</li>
+            <li><strong>Function 3 (Optional):</strong> Third function for multi-function plotting</li>
+          </ul>
+
+          <h3>Range and Sampling</h3>
+          <ul>
+            <li><strong>X Range Min:</strong> Starting point for the X axis (can use constants like -2*pi)</li>
+            <li><strong>X Range Max:</strong> Ending point for the X axis</li>
+            <li><strong>Number of Samples:</strong> Points to calculate (200 default, 10-1000 allowed)</li>
+          </ul>
+
+          <h3>Plot Customization</h3>
+          <ul>
+            <li><strong>Plot Title:</strong> Title for your plot</li>
+            <li><strong>X/Y-Axis Labels:</strong> Customize axis labels</li>
+            <li><strong>Line Width:</strong> Thickness of function lines</li>
+            <li><strong>Legend Position:</strong> Where to display function labels</li>
+            <li><strong>Show Grid:</strong> Display background grid</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Example Functions</h2>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
+            <tr style="background-color: #f3f4f6;">
+              <th style="padding: 8px; text-align: left; border-bottom: 1px solid #d1d5db;">Function</th>
+              <th style="padding: 8px; text-align: left; border-bottom: 1px solid #d1d5db;">Description</th>
+              <th style="padding: 8px; text-align: left; border-bottom: 1px solid #d1d5db;">Suggested Range</th>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;"><code style="background-color: #f3f4f6;">sin(x)</code></td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">Sine wave</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">-2*pi to 2*pi</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;"><code style="background-color: #f3f4f6;">x**2</code></td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">Parabola</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">-5 to 5</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;"><code style="background-color: #f3f4f6;">exp(x)</code></td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">Exponential growth</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">-3 to 2</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;"><code style="background-color: #f3f4f6;">1/x</code></td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">Hyperbola</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">-5 to 5</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px;"><code style="background-color: #f3f4f6;">sqrt(abs(x))</code></td>
+              <td style="padding: 8px;">Square root</td>
+              <td style="padding: 8px;">0 to 10</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="docs-section">
+          <h2>Workflow Example</h2>
+          <ol>
+            <li>Enter function 1: <code style="background-color: #f3f4f6;">sin(x)</code></li>
+            <li>Set X range from <code style="background-color: #f3f4f6;">-2*pi</code> to <code style="background-color: #f3f4f6;">2*pi</code></li>
+            <li>Optionally add second function: <code style="background-color: #f3f4f6;">cos(x)</code> for comparison</li>
+            <li>Set title to "Trigonometric Functions"</li>
+            <li>Click "Generate Plot"</li>
+          </ol>
+        </div>
+
+        <div class="docs-section">
+          <h2>Tips and Tricks</h2>
+          <ul>
+            <li><strong>Use Constants:</strong> You can use pi in range fields (e.g., -2*pi to 2*pi)</li>
+            <li><strong>Avoid Singularities:</strong> Functions like 1/x have undefined points; set ranges carefully</li>
+            <li><strong>Sample Count:</strong> Increase samples (400-500) for smoother curves, especially for complex functions</li>
+            <li><strong>Function Combinations:</strong> Create custom patterns with operations like sin(x)*cos(x) or exp(-x**2)</li>
+            <li><strong>Educational Use:</strong> Perfect for teaching calculus, trigonometry, and function behavior</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background-color: #1f2937; color: #d1d5db; text-align: center; padding: 40px 20px; margin-top: 60px;">
+    <div class="container">
+      <p>&copy; 2025 GraphiX-Nu. Built for scientists and data enthusiasts.</p>
+    </div>
+  </footer>
+</body>
+</html>

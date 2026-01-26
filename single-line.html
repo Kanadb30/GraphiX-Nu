@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Single Line Plot - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line" class="active">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Single Line Plot</h1>
+      <p class="page-subtitle">Create elegant line plots with full customization options. <a href="/docs/single-line" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">View Documentation</a></p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+        <div>
+          <form id="plotForm">
+            <div class="form-group">
+              <label for="data_file">Data File (TXT/CSV)*</label>
+              <input type="file" id="data_file" name="data_file" accept=".txt,.csv,.dat" required>
+            </div>
+
+            <div class="form-group">
+              <label for="title">Plot Title</label>
+              <input type="text" id="title" value="Single Line Plot">
+            </div>
+
+            <div class="form-group">
+              <label for="xlabel">X-Axis Label</label>
+              <input type="text" id="xlabel" value="X">
+            </div>
+
+            <div class="form-group">
+              <label for="ylabel">Y-Axis Label</label>
+              <input type="text" id="ylabel" value="Y">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lineColor">Line Color</label>
+                <select id="lineColor">
+                  <option value="red">Red</option>
+                  <option value="blue" selected>Blue</option>
+                  <option value="green">Green</option>
+                  <option value="black">Black</option>
+                  <option value="orange">Orange</option>
+                  <option value="purple">Purple</option>
+                  <option value="cyan">Cyan</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="lineStyle">Line Style</label>
+                <select id="lineStyle">
+                  <option value="solid" selected>Solid</option>
+                  <option value="dashed">Dashed</option>
+                  <option value="dotted">Dotted</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lineWidth">Line Width</label>
+                <input type="number" id="lineWidth" value="2" min="0.5" max="5" step="0.5">
+              </div>
+
+              <div class="form-group">
+                <label for="markers">Markers</label>
+                <select id="markers">
+                  <option value="none" selected>None</option>
+                  <option value="point">Point</option>
+                  <option value="circle">Circle</option>
+                  <option value="square">Square</option>
+                  <option value="triangle">Triangle</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="grid" checked> Show Grid
+              </label>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="xmin">X Range Min</label>
+                <input type="text" id="xmin" placeholder="auto">
+              </div>
+
+              <div class="form-group">
+                <label for="xmax">X Range Max</label>
+                <input type="text" id="xmax" placeholder="auto">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ymin">Y Range Min</label>
+                <input type="text" id="ymin" placeholder="auto">
+              </div>
+
+              <div class="form-group">
+                <label for="ymax">Y Range Max</label>
+                <input type="text" id="ymax" placeholder="auto">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="output_type">Output Format</label>
+              <select id="output_type">
+                <option value="pngcairo size 800,600" selected>PNG</option>
+                <option value="pdfcairo size 8in,6in">PDF</option>
+              </select>
+            </div>
+
+            <button type="button" onclick="generatePlot()" style="width: 100%; padding: 12px; margin-top: 20px;">Generate Plot</button>
+          </form>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 16px; color: #1f2937;">Generated GNUplot Code</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <label>GNUplot Script</label>
+              <button type="button" class="copy-btn" onclick="copyCode()">Copy</button>
+            </div>
+            <code id="output_code" style="white-space: pre-wrap; word-wrap: break-word;"># Configure your plot settings and upload a data file</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="plot-output">
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Generating your plot...</p>
+        </div>
+        <p class="plot-placeholder" id="plot-placeholder">Your plot will appear here after generation</p>
+        <div id="plot-container" style="width: 100%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/single-line.js"></script>
+</body>
+</html>

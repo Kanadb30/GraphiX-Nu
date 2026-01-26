@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar Plot Documentation - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Bar Plot Documentation</h1>
+      <p class="page-subtitle"><a href="/barplot" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">Back to Bar Plot</a></p>
+
+      <div style="max-width: 900px;">
+        <div class="docs-section">
+          <h2>Overview</h2>
+          <p>The Bar Plot tool creates professional bar charts for categorical data visualization. You can input data manually or upload a file, and easily switch between vertical and horizontal orientations. Bar plots are ideal for comparing values across categories, displaying survey results, or showing statistical comparisons.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Data Format</h2>
+
+          <h3>File Format (TXT/CSV)</h3>
+          <p>Each line should contain a category name and a numeric value, separated by space or tab.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <label>Example Data File (bardata.txt)</label>
+            </div>
+            <code style="white-space: pre-wrap;">Product_A 45
+Product_B 67
+Product_C 34
+Product_D 89
+Product_E 56</code>
+          </div>
+
+          <h3>Manual Input Format</h3>
+          <p>Enter categories and values as comma-separated lists:</p>
+          <ul>
+            <li><strong>Categories:</strong> A,B,C,D,E</li>
+            <li><strong>Values:</strong> 10,25,15,30,20</li>
+          </ul>
+          <p style="margin-top: 12px; font-size: 14px; color: #6b7280;"><strong>Important:</strong> The number of categories must match the number of values.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Input Methods</h2>
+
+          <h3>Manual Input</h3>
+          <ol>
+            <li>Select "Manual Input" radio button</li>
+            <li>Enter category names separated by commas (e.g., "A,B,C")</li>
+            <li>Enter corresponding values separated by commas (e.g., "10,25,15")</li>
+            <li>Both lists must have the same number of items</li>
+          </ol>
+
+          <h3>File Upload</h3>
+          <ol>
+            <li>Select "Upload Data File" radio button</li>
+            <li>Click to choose a .txt or .csv file</li>
+            <li>File should have one category and value per line</li>
+            <li>Values should be numeric</li>
+          </ol>
+        </div>
+
+        <div class="docs-section">
+          <h2>Customization Options</h2>
+          <h3>Plot Appearance</h3>
+          <ul>
+            <li><strong>Plot Title:</strong> Title for your bar chart</li>
+            <li><strong>X-Axis Label:</strong> Label for the category axis</li>
+            <li><strong>Y-Axis Label:</strong> Label for the value axis</li>
+            <li><strong>Bar Color:</strong> Choose from blue, red, green, orange, or purple</li>
+            <li><strong>Orientation:</strong> Display bars vertically (standard) or horizontally</li>
+            <li><strong>Show Grid:</strong> Add grid lines for easier value reading</li>
+          </ul>
+
+          <h3>Export Formats</h3>
+          <ul>
+            <li><strong>PNG:</strong> Raster format for web and presentations</li>
+            <li><strong>PDF:</strong> Vector format for printing and publications</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Vertical vs. Horizontal Bars</h2>
+          <p><strong>Vertical Bars (Recommended):</strong> Traditional bar chart layout, good for most use cases</p>
+          <p><strong>Horizontal Bars:</strong> Better for long category names or when comparing many categories</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Example Workflow</h2>
+          <ol>
+            <li>Choose between manual input or file upload</li>
+            <li>For manual input: enter "Product A,Product B,Product C" and "120,150,90"</li>
+            <li>Set title to "Sales by Product"</li>
+            <li>Choose bar color (e.g., blue)</li>
+            <li>Select vertical orientation</li>
+            <li>Check "Show Grid" for better readability</li>
+            <li>Click "Generate Plot"</li>
+          </ol>
+        </div>
+
+        <div class="docs-section">
+          <h2>Tips and Tricks</h2>
+          <ul>
+            <li><strong>Category Names:</strong> Use short, meaningful names for better readability. Underscores work well instead of spaces</li>
+            <li><strong>Long Names:</strong> Use horizontal orientation if you have long category names</li>
+            <li><strong>Value Range:</strong> GNUplot automatically scales to fit your data</li>
+            <li><strong>Grid Helps:</strong> Enable grid lines for precise value comparison</li>
+            <li><strong>Color Consistency:</strong> Use the same color across related plots for consistency</li>
+            <li><strong>PDF for Print:</strong> Always export as PDF if you plan to print your chart</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Common Issues</h2>
+          <div style="background-color: #fff7ed; border-left: 4px solid #fb923c; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
+            <p style="margin: 0; color: #7c2d12;"><strong>Q: Category names and values don't match</strong></p>
+            <p style="margin: 8px 0 0 0; color: #7c2d12; font-size: 14px;">A: Ensure you have exactly the same number of categories and values separated by commas. Check for extra spaces or missing items.</p>
+          </div>
+
+          <div style="background-color: #f3e8ff; border-left: 4px solid #a855f7; padding: 12px; border-radius: 4px;">
+            <p style="margin: 0; color: #5e21b6;"><strong>Q: My bar chart looks cluttered</strong></p>
+            <p style="margin: 8px 0 0 0; color: #5e21b6; font-size: 14px;">A: Try using horizontal orientation for better spacing, or reduce the number of categories by grouping similar items.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background-color: #1f2937; color: #d1d5db; text-align: center; padding: 40px 20px; margin-top: 60px;">
+    <div class="container">
+      <p>&copy; 2025 GraphiX-Nu. Built for scientists and data enthusiasts.</p>
+    </div>
+  </footer>
+</body>
+</html>

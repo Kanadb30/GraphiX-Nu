@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathematical Functions - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions" class="active">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Mathematical Functions</h1>
+      <p class="page-subtitle">Visualize mathematical functions without needing data files. <a href="/docs/math-functions" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">View Documentation</a></p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+        <div>
+          <form id="plotForm">
+            <div class="form-group">
+              <label for="function1">Function 1 (e.g., sin(x))*</label>
+              <input type="text" id="function1" value="sin(x)" required>
+            </div>
+
+            <div class="form-group">
+              <label for="function2">Function 2 (optional)</label>
+              <input type="text" id="function2" placeholder="cos(x)">
+            </div>
+
+            <div class="form-group">
+              <label for="function3">Function 3 (optional)</label>
+              <input type="text" id="function3" placeholder="tan(x)">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="xmin">X Range Min*</label>
+                <input type="number" id="xmin" value="-2*pi" required>
+              </div>
+
+              <div class="form-group">
+                <label for="xmax">X Range Max*</label>
+                <input type="number" id="xmax" value="2*pi" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="samples">Number of Samples</label>
+              <input type="number" id="samples" value="200" min="10" max="1000">
+            </div>
+
+            <div class="form-group">
+              <label for="title">Plot Title</label>
+              <input type="text" id="title" value="Mathematical Functions">
+            </div>
+
+            <div class="form-group">
+              <label for="xlabel">X-Axis Label</label>
+              <input type="text" id="xlabel" value="x">
+            </div>
+
+            <div class="form-group">
+              <label for="ylabel">Y-Axis Label</label>
+              <input type="text" id="ylabel" value="f(x)">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="lineWidth">Line Width</label>
+                <input type="number" id="lineWidth" value="2" min="0.5" max="5" step="0.5">
+              </div>
+
+              <div class="form-group">
+                <label for="legend">Legend Position</label>
+                <select id="legend">
+                  <option value="top right" selected>Top Right</option>
+                  <option value="top left">Top Left</option>
+                  <option value="bottom right">Bottom Right</option>
+                  <option value="bottom left">Bottom Left</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="grid" checked> Show Grid
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="output_type">Output Format</label>
+              <select id="output_type">
+                <option value="pngcairo size 800,600" selected>PNG</option>
+                <option value="pdfcairo size 8in,6in">PDF</option>
+              </select>
+            </div>
+
+            <button type="button" onclick="generatePlot()" style="width: 100%; padding: 12px; margin-top: 20px;">Generate Plot</button>
+          </form>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 16px; color: #1f2937;">Generated GNUplot Code</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <label>GNUplot Script</label>
+              <button type="button" class="copy-btn" onclick="copyCode()">Copy</button>
+            </div>
+            <code id="output_code" style="white-space: pre-wrap; word-wrap: break-word;"># Configure your functions and click Generate</code>
+          </div>
+          <div style="margin-top: 20px; padding: 16px; background-color: #f0f9ff; border-left: 4px solid #0ea5e9; border-radius: 4px;">
+            <p style="font-size: 12px; color: #0c4a6e; margin: 0;"><strong>GNUplot Functions:</strong> sin, cos, tan, exp, log, sqrt, abs, etc.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plot-output">
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Generating your plot...</p>
+        </div>
+        <p class="plot-placeholder" id="plot-placeholder">Your plot will appear here after generation</p>
+        <div id="plot-container" style="width: 100%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/math-functions.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scatter Plot Documentation - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Scatter Plot Documentation</h1>
+      <p class="page-subtitle"><a href="/scatter" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">Back to Scatter Plot</a></p>
+
+      <div style="max-width: 900px;">
+        <div class="docs-section">
+          <h2>Overview</h2>
+          <p>The Scatter Plot tool visualizes the relationship between two continuous variables using individual points. This is ideal for exploratory data analysis, correlation studies, and identifying patterns or outliers in your data. You can customize point colors, sizes, shapes, and transparency.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Data Format</h2>
+          <p>Upload a file with two columns of numeric values. The first column represents X values and the second represents Y values, separated by whitespace.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <label>Example Data File</label>
+            </div>
+            <code style="white-space: pre-wrap;">1.5 2.3
+2.1 3.8
+3.2 4.1
+4.0 5.2
+5.1 6.8
+6.3 7.5
+7.2 8.9
+8.1 9.3</code>
+          </div>
+          <p style="margin-top: 12px; font-size: 14px; color: #6b7280;"><strong>Note:</strong> Files can use .txt, .csv, or .dat extensions. Use consistent formatting with one data point per line.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Input Fields</h2>
+          <h3>Required Field</h3>
+          <ul>
+            <li><strong>Data File:</strong> Upload your two-column data file</li>
+          </ul>
+
+          <h3>Plot Customization</h3>
+          <ul>
+            <li><strong>Plot Title:</strong> Title for your scatter plot</li>
+            <li><strong>X-Axis Label:</strong> Label for the horizontal axis</li>
+            <li><strong>Y-Axis Label:</strong> Label for the vertical axis</li>
+            <li><strong>Point Color:</strong> Choose from blue, red, green, orange, purple, or black</li>
+            <li><strong>Point Type:</strong> Circle, square, triangle, diamond, or plus sign</li>
+            <li><strong>Point Size:</strong> Adjust point size from 0.5 to 5</li>
+            <li><strong>Transparency:</strong> Set opacity from 0 (transparent) to 1 (opaque)</li>
+            <li><strong>Show Grid:</strong> Display background grid lines</li>
+          </ul>
+
+          <h3>Range Settings</h3>
+          <ul>
+            <li><strong>X/Y Range Min/Max:</strong> Custom axis ranges (leave blank for auto)</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Point Types</h2>
+          <ul>
+            <li><strong>Circle:</strong> Standard, most visible point type</li>
+            <li><strong>Square:</strong> For distinguishing from circular markers</li>
+            <li><strong>Triangle:</strong> Useful for multiple overlapping series</li>
+            <li><strong>Diamond:</strong> Professional appearance for formal plots</li>
+            <li><strong>Plus:</strong> Minimal appearance, good for dense plots</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Analyzing Relationships</h2>
+          <h3>Positive Correlation</h3>
+          <p>Points trend upward from left to right, indicating both variables increase together.</p>
+
+          <h3>Negative Correlation</h3>
+          <p>Points trend downward from left to right, indicating inverse relationship.</p>
+
+          <h3>No Correlation</h3>
+          <p>Points scattered randomly with no clear pattern.</p>
+
+          <h3>Clusters</h3>
+          <p>Groups of points indicate subpopulations or distinct categories in your data.</p>
+
+          <h3>Outliers</h3>
+          <p>Points far from the general trend may indicate measurement errors or special cases.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Example Workflow</h2>
+          <ol>
+            <li>Prepare data with X and Y values in two columns</li>
+            <li>Upload your data file</li>
+            <li>Set appropriate axis labels (e.g., "Height" and "Weight")</li>
+            <li>Choose point color and shape for clarity</li>
+            <li>Adjust point size based on data density (smaller for dense data)</li>
+            <li>Enable grid for easier value reading</li>
+            <li>Click "Generate Plot" to visualize your data</li>
+          </ol>
+        </div>
+
+        <div class="docs-section">
+          <h2>Tips and Tricks</h2>
+          <ul>
+            <li><strong>Dense Data:</strong> Use smaller point sizes and reduce transparency to see overlapping points</li>
+            <li><strong>Sparse Data:</strong> Increase point size for better visibility</li>
+            <li><strong>Color Contrast:</strong> Choose colors that contrast with background for printing</li>
+            <li><strong>Grid Usage:</strong> Enable grid to make data values easier to read</li>
+            <li><strong>Transparency:</strong> Use partial transparency (0.7-0.8) to reveal overlapping points</li>
+            <li><strong>Range Adjustment:</strong> Zoom into interesting regions by setting custom ranges</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Statistics and Interpretation</h2>
+          <p>Scatter plots are useful for visual estimation of correlation, but for precise statistical measures, consider calculating correlation coefficients (Pearson r, Spearman ρ) separately.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Common Issues</h2>
+          <div style="background-color: #fff7ed; border-left: 4px solid #fb923c; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
+            <p style="margin: 0; color: #7c2d12;"><strong>Q: Points are overlapping and hard to see</strong></p>
+            <p style="margin: 8px 0 0 0; color: #7c2d12; font-size: 14px;">A: Reduce point size and increase transparency (try 0.6-0.7) to reveal overlapping points. You can also zoom in using custom ranges.</p>
+          </div>
+
+          <div style="background-color: #f3e8ff; border-left: 4px solid #a855f7; padding: 12px; border-radius: 4px;">
+            <p style="margin: 0; color: #5e21b6;"><strong>Q: My plot is empty or shows no points</strong></p>
+            <p style="margin: 8px 0 0 0; color: #5e21b6; font-size: 14px;">A: Verify your data file has exactly two numeric columns per line and no header rows. Check that values are separated by spaces or tabs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background-color: #1f2937; color: #d1d5db; text-align: center; padding: 40px 20px; margin-top: 60px;">
+    <div class="container">
+      <p>&copy; 2025 GraphiX-Nu. Built for scientists and data enthusiasts.</p>
+    </div>
+  </footer>
+</body>
+</html>

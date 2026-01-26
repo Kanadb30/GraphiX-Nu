@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GraphiX-Nu - GNUplot Visualization Platform</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <h1>GraphiX-Nu</h1>
+      <p>A powerful, interactive GNUplot visualization platform for creating publication-quality scientific plots. Upload your data, customize your plot, and generate stunning visualizations in seconds.</p>
+      <div style="margin-top: 40px;">
+        <a href="/single-line" style="display: inline-block; padding: 12px 32px; background-color: #0ea5e9; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; transition: background-color 0.3s; margin-right: 16px;">Get Started</a>
+        <a href="#features" style="display: inline-block; padding: 12px 32px; background-color: #6b7280; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; transition: background-color 0.3s;">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="features">
+    <div class="container">
+      <h2 style="font-size: 28px; margin-bottom: 40px; text-align: center; color: #1f2937;">Plot Types</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Single Line Plot</h3>
+          <p>Create elegant line plots with customizable colors, styles, and markers. Perfect for displaying trends and time series data.</p>
+          <a href="/single-line">Create Plot →</a> | <a href="/docs/single-line">Documentation</a>
+        </div>
+        <div class="card">
+          <h3>Multiline Plot</h3>
+          <p>Compare multiple datasets on a single plot. Upload multiple files and customize each line independently.</p>
+          <a href="/multiline">Create Plot →</a> | <a href="/docs/multiline">Documentation</a>
+        </div>
+        <div class="card">
+          <h3>Mathematical Functions</h3>
+          <p>Visualize mathematical functions like sin(x), cos(x), and custom equations without needing data files.</p>
+          <a href="/math-functions">Create Plot →</a> | <a href="/docs/math-functions">Documentation</a>
+        </div>
+        <div class="card">
+          <h3>Bar Plot</h3>
+          <p>Display categorical data with beautiful bar charts. Supports both vertical and horizontal orientations.</p>
+          <a href="/barplot">Create Plot →</a> | <a href="/docs/barplot">Documentation</a>
+        </div>
+        <div class="card">
+          <h3>Scatter Plot</h3>
+          <p>Visualize relationships between two variables. Customize point styles, sizes, and colors.</p>
+          <a href="/scatter">Create Plot →</a> | <a href="/docs/scatter">Documentation</a>
+        </div>
+        <div class="card">
+          <h3>Histogram</h3>
+          <p>Analyze distributions with customizable bins. Perfect for understanding data frequency and patterns.</p>
+          <a href="/histogram">Create Plot →</a> | <a href="/docs/histogram">Documentation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" style="background-color: #ffffff; border-top: 1px solid #e5e7eb;">
+    <div class="container">
+      <h2 style="font-size: 28px; margin-bottom: 20px; text-align: center; color: #1f2937;">Features</h2>
+      <div style="max-width: 800px; margin: 0 auto;">
+        <ul style="list-style: none; padding: 0;">
+          <li style="padding: 12px 0; border-bottom: 1px solid #e5e7eb; color: #6b7280;"><strong style="color: #1f2937;">Live Preview:</strong> See your GNUplot code in real-time as you customize settings</li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #e5e7eb; color: #6b7280;"><strong style="color: #1f2937;">Multiple Formats:</strong> Export as PNG or PDF</li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #e5e7eb; color: #6b7280;"><strong style="color: #1f2937;">Full Customization:</strong> Control colors, styles, ranges, labels, and more</li>
+          <li style="padding: 12px 0; border-bottom: 1px solid #e5e7eb; color: #6b7280;"><strong style="color: #1f2937;">No Installation Needed:</strong> Use directly in your browser</li>
+          <li style="padding: 12px 0; color: #6b7280;"><strong style="color: #1f2937;">GNUplot Powered:</strong> Leverage the power of professional scientific plotting</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background-color: #1f2937; color: #d1d5db; text-align: center; padding: 40px 20px; margin-top: 60px;">
+    <div class="container">
+      <p>&copy; 2025 GraphiX-Nu. Built for scientists and data enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentLocation = location.pathname;
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentLocation) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

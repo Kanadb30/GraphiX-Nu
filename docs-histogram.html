@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histogram Documentation - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Histogram Documentation</h1>
+      <p class="page-subtitle"><a href="/histogram" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">Back to Histogram</a></p>
+
+      <div style="max-width: 900px;">
+        <div class="docs-section">
+          <h2>Overview</h2>
+          <p>The Histogram tool visualizes the distribution of a single continuous variable. Histograms group data into bins and show the frequency of values in each bin. This is essential for understanding data distribution, identifying skewness, detecting outliers, and spotting multimodal patterns.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>What is a Histogram?</h2>
+          <p>A histogram is a graphical representation of the distribution of numerical data. It consists of:</p>
+          <ul>
+            <li><strong>Bins:</strong> Intervals that partition the data range</li>
+            <li><strong>Frequency:</strong> Number of observations falling into each bin</li>
+            <li><strong>Bars:</strong> Heights represent the frequency of each bin</li>
+          </ul>
+          <p style="margin-top: 12px;">Histograms help you understand data shape, central tendency, spread, and identify patterns or anomalies.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Data Format</h2>
+          <p>Upload a file containing numeric values, one per line. The tool will automatically count how many values fall into each bin.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <label>Example Data File (single column)</label>
+            </div>
+            <code style="white-space: pre-wrap;">2.3
+4.1
+3.8
+5.2
+2.9
+4.5
+3.2
+5.8
+4.1
+3.5
+4.8
+2.7
+5.1
+4.3
+3.9</code>
+          </div>
+          <p style="margin-top: 12px; font-size: 14px; color: #6b7280;"><strong>Note:</strong> Files should have one numeric value per line. Spaces or multiple columns will be processed as single values.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Binning Methods</h2>
+
+          <h3>Bin Width Method</h3>
+          <p>Specify the width of each bin. The tool will create bins of that width across your data range.</p>
+          <ul>
+            <li><strong>Advantages:</strong> Easy to interpret, meaningful for domain knowledge</li>
+            <li><strong>Best for:</strong> When you know the natural scale of your data</li>
+          </ul>
+
+          <h3>Bin Count Method</h3>
+          <p>Specify how many bins you want. The tool divides the data range equally.</p>
+          <ul>
+            <li><strong>Advantages:</strong> Fixed number of bins regardless of data range</li>
+            <li><strong>Best for:</strong> Comparing distributions with different ranges</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Choosing Number of Bins</h2>
+          <p>Bin selection significantly affects histogram appearance. Here are guidelines:</p>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
+            <tr style="background-color: #f3f4f6;">
+              <th style="padding: 8px; text-align: left; border-bottom: 1px solid #d1d5db;">Sample Size</th>
+              <th style="padding: 8px; text-align: left; border-bottom: 1px solid #d1d5db;">Recommended Bins</th>
+              <th style="padding: 8px; text-align: left; border-bottom: 1px solid #d1d5db;">Formula</th>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">< 50</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">5-10</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">Square root rule</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">50-200</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">8-15</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">√n</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">200-1000</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">15-30</td>
+              <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">Sturges rule</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px;">> 1000</td>
+              <td style="padding: 8px;">30-50</td>
+              <td style="padding: 8px;">Rice rule: 2√[3]{n}</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="docs-section">
+          <h2>Input Fields</h2>
+          <h3>Required Field</h3>
+          <ul>
+            <li><strong>Data File:</strong> Upload your single-column numeric data</li>
+          </ul>
+
+          <h3>Binning Settings</h3>
+          <ul>
+            <li><strong>Bin Mode:</strong> Choose between fixed width or fixed count</li>
+            <li><strong>Bin Width:</strong> (for width mode) Interval size for each bin</li>
+            <li><strong>Number of Bins:</strong> (for count mode) Total number of bins</li>
+          </ul>
+
+          <h3>Plot Customization</h3>
+          <ul>
+            <li><strong>Plot Title:</strong> Title for your histogram</li>
+            <li><strong>X-Axis Label:</strong> Label for value axis</li>
+            <li><strong>Y-Axis Label:</strong> Label for frequency axis</li>
+            <li><strong>Bar Color:</strong> Choose color (blue, red, green, orange, purple)</li>
+            <li><strong>Bar Edge Color:</strong> Outline color (black, gray, or none)</li>
+            <li><strong>Show Grid:</strong> Display grid for easier reading</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Distribution Patterns</h2>
+
+          <h3>Normal Distribution</h3>
+          <p>Bell-shaped curve, symmetric around the center. Indicates well-behaved, natural data.</p>
+
+          <h3>Skewed Right</h3>
+          <p>Tail extends to the right. Common in measurements with natural lower bounds (e.g., reaction times).</p>
+
+          <h3>Skewed Left</h3>
+          <p>Tail extends to the left. Occurs with measurements with natural upper bounds (e.g., test scores).</p>
+
+          <h3>Bimodal</h3>
+          <p>Two distinct peaks. May indicate two subpopulations or groups in your data.</p>
+
+          <h3>Uniform</h3>
+          <p>All bins have similar heights. Suggests uniform random distribution.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Example Workflow</h2>
+          <ol>
+            <li>Prepare data file with one numeric value per line</li>
+            <li>Upload your data file</li>
+            <li>Select "By Width" and set width (e.g., 1.0)</li>
+            <li>Set title: "Distribution of Values"</li>
+            <li>Choose bar color (e.g., blue)</li>
+            <li>Enable grid for clarity</li>
+            <li>Click "Generate Plot"</li>
+            <li>Analyze the distribution shape</li>
+          </ol>
+        </div>
+
+        <div class="docs-section">
+          <h2>Tips and Tricks</h2>
+          <ul>
+            <li><strong>Bin Width Sensitivity:</strong> Too few bins hide detail; too many create noise</li>
+            <li><strong>Experimentation:</strong> Try different bin widths to find the best representation</li>
+            <li><strong>Grid Help:</strong> Enable grid to precisely read frequency values</li>
+            <li><strong>Edge Colors:</strong> Black edges on bars improve clarity for printed versions</li>
+            <li><strong>Data Cleaning:</strong> Remove or document outliers that might distort the scale</li>
+            <li><strong>Comparison:</strong> Create multiple histograms with different bin widths to verify patterns</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Statistical Analysis</h2>
+          <p>While histograms provide visual insights, consider calculating:</p>
+          <ul>
+            <li><strong>Mean:</strong> Central tendency</li>
+            <li><strong>Median:</strong> Middle value (robust to outliers)</li>
+            <li><strong>Standard Deviation:</strong> Spread of data</li>
+            <li><strong>Skewness:</strong> Asymmetry measure</li>
+            <li><strong>Kurtosis:</strong> Tail heaviness</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Common Issues</h2>
+          <div style="background-color: #fff7ed; border-left: 4px solid #fb923c; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
+            <p style="margin: 0; color: #7c2d12;"><strong>Q: Histogram looks too sparse or too crowded</strong></p>
+            <p style="margin: 8px 0 0 0; color: #7c2d12; font-size: 14px;">A: Adjust bin width. Smaller width = more bins (shows more detail), larger width = fewer bins (shows overall shape).</p>
+          </div>
+
+          <div style="background-color: #f3e8ff; border-left: 4px solid #a855f7; padding: 12px; border-radius: 4px;">
+            <p style="margin: 0; color: #5e21b6;"><strong>Q: How do I know if my distribution is normal?</strong></p>
+            <p style="margin: 8px 0 0 0; color: #5e21b6; font-size: 14px;">A: Look for a roughly bell-shaped symmetric curve. For precise testing, use statistical tests like Shapiro-Wilk or Kolmogorov-Smirnov.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background-color: #1f2937; color: #d1d5db; text-align: center; padding: 40px 20px; margin-top: 60px;">
+    <div class="container">
+      <p>&copy; 2025 GraphiX-Nu. Built for scientists and data enthusiasts.</p>
+    </div>
+  </footer>
+</body>
+</html>

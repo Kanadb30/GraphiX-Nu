@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiline Plot Documentation - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Multiline Plot Documentation</h1>
+      <p class="page-subtitle"><a href="/multiline" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">Back to Multiline Plot</a></p>
+
+      <div style="max-width: 900px;">
+        <div class="docs-section">
+          <h2>Overview</h2>
+          <p>The Multiline Plot tool enables you to compare multiple datasets on a single plot. Each dataset is automatically assigned a different color, making it easy to distinguish between lines. This is perfect for comparing trends, analyzing multiple time series, or visualizing related functions.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Data Format</h2>
+          <p>Upload multiple data files, each containing two columns of numeric values. The first column represents X values and the second represents Y values. All files should follow the same format for consistency.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <label>Example Data File 1 (data1.txt)</label>
+            </div>
+            <code style="white-space: pre-wrap;">0 1
+1 2
+2 4
+3 8</code>
+          </div>
+          <div class="code-block" style="margin-top: 20px;">
+            <div class="code-header">
+              <label>Example Data File 2 (data2.txt)</label>
+            </div>
+            <code style="white-space: pre-wrap;">0 0
+1 1
+2 3
+3 6</code>
+          </div>
+        </div>
+
+        <div class="docs-section">
+          <h2>Input Fields</h2>
+          <h3>Required Fields</h3>
+          <ul>
+            <li><strong>Data Files:</strong> Upload multiple files with X and Y values. Select multiple files at once using Ctrl+Click or Cmd+Click</li>
+          </ul>
+
+          <h3>Plot Customization</h3>
+          <ul>
+            <li><strong>Plot Title:</strong> Title displayed at the top of your plot</li>
+            <li><strong>X-Axis Label:</strong> Label for the horizontal axis</li>
+            <li><strong>Y-Axis Label:</strong> Label for the vertical axis</li>
+            <li><strong>Line Width:</strong> Thickness of all lines (0.5 to 5)</li>
+            <li><strong>Legend Position:</strong> Where to display the legend (top right, bottom left, etc.)</li>
+            <li><strong>Show Grid:</strong> Display background grid lines</li>
+          </ul>
+
+          <h3>Range Settings</h3>
+          <ul>
+            <li><strong>X Range:</strong> Set custom minimum and maximum for X-axis</li>
+            <li><strong>Y Range:</strong> Set custom minimum and maximum for Y-axis</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Color Assignment</h2>
+          <p>Files are automatically assigned colors in the following order:</p>
+          <ol>
+            <li style="color: #dc2626;"><strong>Red</strong></li>
+            <li style="color: #2563eb;"><strong>Blue</strong></li>
+            <li style="color: #16a34a;"><strong>Green</strong></li>
+            <li style="color: #ea580c;"><strong>Orange</strong></li>
+            <li style="color: #a855f7;"><strong>Purple</strong></li>
+            <li style="color: #06b6d4;"><strong>Cyan</strong></li>
+            <li style="color: #92400e;"><strong>Brown</strong></li>
+            <li style="color: #ec4899;"><strong>Pink</strong></li>
+          </ol>
+          <p style="margin-top: 12px; font-size: 14px; color: #6b7280;">The pattern repeats if you upload more than 8 files.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Example Workflow</h2>
+          <ol>
+            <li>Prepare multiple data files, each with two columns of numeric values</li>
+            <li>Click the file input and select multiple files using Ctrl+Click (Cmd+Click on Mac)</li>
+            <li>Your selected files will be displayed with their assigned colors</li>
+            <li>Customize title, labels, and other settings as needed</li>
+            <li>Adjust legend position and line width for clarity</li>
+            <li>Click "Generate Plot" to create your comparison</li>
+          </ol>
+        </div>
+
+        <div class="docs-section">
+          <h2>Tips and Tricks</h2>
+          <ul>
+            <li><strong>Consistent X Ranges:</strong> If comparing similar data, keep X ranges consistent for better comparisons</li>
+            <li><strong>Legend Placement:</strong> Use "outside" option if your legend overlaps with data</li>
+            <li><strong>File Naming:</strong> Use descriptive filenames - they appear in the legend by default</li>
+            <li><strong>Scale Considerations:</strong> If datasets have very different scales, consider normalizing them first</li>
+            <li><strong>Maximum Files:</strong> There's no hard limit, but plots become crowded with more than 10-15 lines</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Common Issues</h2>
+          <div style="background-color: #fff7ed; border-left: 4px solid #fb923c; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
+            <p style="margin: 0; color: #7c2d12;"><strong>Q: Lines are overlapping and hard to see</strong></p>
+            <p style="margin: 8px 0 0 0; color: #7c2d12; font-size: 14px;">A: Try increasing the line width or moving the legend outside. You could also adjust Y range to focus on a specific area.</p>
+          </div>
+
+          <div style="background-color: #f3e8ff; border-left: 4px solid #a855f7; padding: 12px; border-radius: 4px;">
+            <p style="margin: 0; color: #5e21b6;"><strong>Q: How do I change which line gets which color?</strong></p>
+            <p style="margin: 8px 0 0 0; color: #5e21b6; font-size: 14px;">A: Colors are assigned in the order you select files. Reorder files by selecting them in your preferred color order.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background-color: #1f2937; color: #d1d5db; text-align: center; padding: 40px 20px; margin-top: 60px;">
+    <div class="container">
+      <p>&copy; 2025 GraphiX-Nu. Built for scientists and data enthusiasts.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Single Line Plot Documentation - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Single Line Plot Documentation</h1>
+      <p class="page-subtitle"><a href="/single-line" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">Back to Single Line Plot</a></p>
+
+      <div style="max-width: 900px;">
+        <div class="docs-section">
+          <h2>Overview</h2>
+          <p>The Single Line Plot tool allows you to create professional line plots from your data. This plot type is ideal for visualizing trends, time series data, and functional relationships. You can fully customize the appearance including line color, style, markers, and axis ranges.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Data Format</h2>
+          <p>Your data file should contain two columns of numeric values separated by whitespace (spaces or tabs). The first column is treated as X values and the second column as Y values.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <label>Example Data Format</label>
+            </div>
+            <code style="white-space: pre-wrap;">0 0
+1 1
+2 4
+3 9
+4 16
+5 25</code>
+          </div>
+          <p style="margin-top: 12px; font-size: 14px; color: #6b7280;"><strong>Tip:</strong> Files can use .txt, .csv, or .dat extensions. Values should be numeric.</p>
+        </div>
+
+        <div class="docs-section">
+          <h2>Input Fields</h2>
+          <h3>Required Fields</h3>
+          <ul>
+            <li><strong>Data File:</strong> Upload your data file with X and Y values</li>
+          </ul>
+
+          <h3>Plot Customization</h3>
+          <ul>
+            <li><strong>Plot Title:</strong> Title displayed at the top of your plot</li>
+            <li><strong>X-Axis Label:</strong> Label for the horizontal axis</li>
+            <li><strong>Y-Axis Label:</strong> Label for the vertical axis</li>
+            <li><strong>Line Color:</strong> Choose from red, blue, green, black, orange, purple, or cyan</li>
+            <li><strong>Line Style:</strong> Solid, dashed, or dotted line appearance</li>
+            <li><strong>Line Width:</strong> Thickness of the line (0.5 to 5)</li>
+            <li><strong>Markers:</strong> Add points to the line (none, circle, square, triangle)</li>
+            <li><strong>Show Grid:</strong> Display background grid lines for easier reading</li>
+          </ul>
+
+          <h3>Range Settings</h3>
+          <ul>
+            <li><strong>X Range:</strong> Set custom minimum and maximum for X-axis (leave blank for auto)</li>
+            <li><strong>Y Range:</strong> Set custom minimum and maximum for Y-axis (leave blank for auto)</li>
+          </ul>
+
+          <h3>Output Format</h3>
+          <ul>
+            <li><strong>PNG:</strong> Raster image format, recommended for web and presentations</li>
+            <li><strong>PDF:</strong> Vector format, ideal for printing and publications</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Example Workflow</h2>
+          <ol>
+            <li>Create or prepare your data file with X and Y values</li>
+            <li>Click "Choose File" and select your data file</li>
+            <li>Customize the plot title and axis labels as needed</li>
+            <li>Select your preferred line style, color, and optional markers</li>
+            <li>Set axis ranges if you want to focus on a specific area</li>
+            <li>Click "Generate Plot" to create your visualization</li>
+            <li>Download the generated plot in your preferred format</li>
+          </ol>
+        </div>
+
+        <div class="docs-section">
+          <h2>Generated GNUplot Code</h2>
+          <p>The tool automatically generates GNUplot code based on your settings. You can copy this code to use directly with GNUplot if needed.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <label>Example Generated Code</label>
+            </div>
+            <code style="white-space: pre-wrap;">set terminal pngcairo size 800,600
+set output "output.png"
+set title "Single Line Plot"
+set xlabel "X"
+set ylabel "Y"
+set grid
+plot "data.txt" with lines linewidth 2 linecolor rgb "blue" dashtype 1</code>
+          </div>
+        </div>
+
+        <div class="docs-section">
+          <h2>Tips and Tricks</h2>
+          <ul>
+            <li><strong>Real-time Preview:</strong> Settings update the GNUplot code in real-time, so you can see exactly what will be generated</li>
+            <li><strong>Markers for Clarity:</strong> Use markers when your data has few points to make them more visible</li>
+            <li><strong>High Quality Export:</strong> Use PDF format for publishing or printing your plots</li>
+            <li><strong>Auto Range:</strong> Leave range fields empty to let GNUplot automatically scale based on your data</li>
+            <li><strong>Color Accessibility:</strong> Choose high-contrast colors if your plot will be printed in black and white</li>
+          </ul>
+        </div>
+
+        <div class="docs-section">
+          <h2>Common Issues</h2>
+          <div style="background-color: #fff7ed; border-left: 4px solid #fb923c; padding: 12px; border-radius: 4px; margin-bottom: 16px;">
+            <p style="margin: 0; color: #7c2d12;"><strong>Q: My plot looks empty or weird</strong></p>
+            <p style="margin: 8px 0 0 0; color: #7c2d12; font-size: 14px;">A: Check that your data file has numeric values in both columns and no header rows. Also verify X and Y values are in the correct columns.</p>
+          </div>
+
+          <div style="background-color: #f3e8ff; border-left: 4px solid #a855f7; padding: 12px; border-radius: 4px;">
+            <p style="margin: 0; color: #5e21b6;"><strong>Q: Can I use different data ranges for X and Y axes?</strong></p>
+            <p style="margin: 8px 0 0 0; color: #5e21b6; font-size: 14px;">A: Yes! Set different ranges for X and Y in their respective range fields. This is useful for zooming into interesting regions of your plot.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background-color: #1f2937; color: #d1d5db; text-align: center; padding: 40px 20px; margin-top: 60px;">
+    <div class="container">
+      <p>&copy; 2025 GraphiX-Nu. Built for scientists and data enthusiasts.</p>
+    </div>
+  </footer>
+</body>
+</html>

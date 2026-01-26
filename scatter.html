@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scatter Plot - GraphiX-Nu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">GraphiX-Nu</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/single-line">Single Line</a></li>
+        <li><a href="/multiline">Multiline</a></li>
+        <li><a href="/math-functions">Math Functions</a></li>
+        <li><a href="/barplot">Bar Plot</a></li>
+        <li><a href="/scatter" class="active">Scatter</a></li>
+        <li><a href="/histogram">Histogram</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-section">
+    <div class="container">
+      <h1 class="page-title">Scatter Plot</h1>
+      <p class="page-subtitle">Analyze relationships between variables with scatter plots. <a href="/docs/scatter" style="color: #0ea5e9; text-decoration: none; font-weight: 600;">View Documentation</a></p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+        <div>
+          <form id="plotForm">
+            <div class="form-group">
+              <label for="data_file">Data File (TXT/CSV)*</label>
+              <input type="file" id="data_file" name="data_file" accept=".txt,.csv,.dat" required>
+            </div>
+
+            <div class="form-group">
+              <label for="title">Plot Title</label>
+              <input type="text" id="title" value="Scatter Plot">
+            </div>
+
+            <div class="form-group">
+              <label for="xlabel">X-Axis Label</label>
+              <input type="text" id="xlabel" value="X">
+            </div>
+
+            <div class="form-group">
+              <label for="ylabel">Y-Axis Label</label>
+              <input type="text" id="ylabel" value="Y">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pointColor">Point Color</label>
+                <select id="pointColor">
+                  <option value="blue" selected>Blue</option>
+                  <option value="red">Red</option>
+                  <option value="green">Green</option>
+                  <option value="orange">Orange</option>
+                  <option value="purple">Purple</option>
+                  <option value="black">Black</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pointType">Point Type</label>
+                <select id="pointType">
+                  <option value="7" selected>Circle</option>
+                  <option value="5">Square</option>
+                  <option value="9">Triangle</option>
+                  <option value="11">Diamond</option>
+                  <option value="1">Plus</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pointSize">Point Size</label>
+                <input type="number" id="pointSize" value="1" min="0.5" max="5" step="0.5">
+              </div>
+
+              <div class="form-group">
+                <label for="transparency">Transparency (0-1)</label>
+                <input type="number" id="transparency" value="1" min="0" max="1" step="0.1">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="grid" checked> Show Grid
+              </label>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="xmin">X Range Min</label>
+                <input type="text" id="xmin" placeholder="auto">
+              </div>
+
+              <div class="form-group">
+                <label for="xmax">X Range Max</label>
+                <input type="text" id="xmax" placeholder="auto">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ymin">Y Range Min</label>
+                <input type="text" id="ymin" placeholder="auto">
+              </div>
+
+              <div class="form-group">
+                <label for="ymax">Y Range Max</label>
+                <input type="text" id="ymax" placeholder="auto">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="output_type">Output Format</label>
+              <select id="output_type">
+                <option value="pngcairo size 800,600" selected>PNG</option>
+                <option value="pdfcairo size 8in,6in">PDF</option>
+              </select>
+            </div>
+
+            <button type="button" onclick="generatePlot()" style="width: 100%; padding: 12px; margin-top: 20px;">Generate Plot</button>
+          </form>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: 16px; color: #1f2937;">Generated GNUplot Code</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <label>GNUplot Script</label>
+              <button type="button" class="copy-btn" onclick="copyCode()">Copy</button>
+            </div>
+            <code id="output_code" style="white-space: pre-wrap; word-wrap: break-word;"># Upload a data file and configure your scatter plot</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="plot-output">
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p>Generating your plot...</p>
+        </div>
+        <p class="plot-placeholder" id="plot-placeholder">Your plot will appear here after generation</p>
+        <div id="plot-container" style="width: 100%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/scatter.js"></script>
+</body>
+</html>
