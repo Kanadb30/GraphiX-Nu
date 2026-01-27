@@ -61,7 +61,7 @@ function generatePlot() {
     gnuplotCode += `set yrange [${yminVal}:${ymaxVal}]\n`;
   }
 
-  gnuplotCode += `plot "${dataFile.name}" using 2:xtics(1) with ${withClause}\n`;
+  gnuplotCode += `plot "${dataFile.name}" using 2:xtic(1) with ${withClause}\n`;
 
   document.getElementById('output_code').innerText = gnuplotCode;
 
