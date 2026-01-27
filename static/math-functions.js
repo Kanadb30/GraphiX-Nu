@@ -34,7 +34,7 @@ function generatePlot() {
     gnuplotCode += `set grid\n`;
   }
 
-  gnuplotCode += `set legend ${legend}\n`;
+  gnuplotCode += `set key ${legend}\n`;
   gnuplotCode += `plot `;
 
   const functions = [];
