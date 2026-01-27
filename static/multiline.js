@@ -52,7 +52,7 @@ function generatePlot() {
     gnuplotCode += `set grid\n`;
   }
 
-  gnuplotCode += `set legend ${legend}\n`;
+  gnuplotCode += `set key ${legend}\n`;
 
   if (xmin || xmax) {
     const xminVal = xmin || '*';
@@ -71,7 +71,7 @@ function generatePlot() {
   Array.from(dataFiles).forEach((file, index) => {
     const color = colors[index % colors.length];
     const title = file.name.replace(/\.[^/.]+$/, '');
-    plotCommands.push(`"${file.name}" with lines linewidth ${lineWidth} linecolor rgb "${color}" title "${title}"`);
+    plotCommands.push(`"${file.name}" using 2:xtic(1) with lines linewidth ${lineWidth} linecolor rgb "${color}" title "${title}"`);
   });
   gnuplotCode += plotCommands.join(', ') + '\n';
 
