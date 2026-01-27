@@ -44,7 +44,7 @@ function generatePlot() {
   }
 
   const withClause = `points pointtype ${pointType} pointsize ${pointSize} linecolor rgb "${pointColor}"`;
-  gnuplotCode += `plot "${dataFile.name}" with ${withClause}\n`;
+  gnuplotCode += `plot "${dataFile.name}" using 2:xtic(1) with ${withClause}\n`;
 
   document.getElementById('output_code').innerText = gnuplotCode;
 

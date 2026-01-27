@@ -73,7 +73,7 @@ function generatePlot() {
   } else {
     gnuplotCode += `set xlabel "${xlabel}"\n`;
     gnuplotCode += `set ylabel "${ylabel}"\n`;
-    gnuplotCode += `plot "${dataFile.name}" using 1:2:xtic(1) with boxes linecolor rgb "${barColor}"\n`;
+    gnuplotCode += `plot "${dataFile.name}" using 2:xtic(1) with boxes linecolor rgb "${barColor}"\n`;
   }
 
   if (grid) {
