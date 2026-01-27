@@ -69,7 +69,7 @@ function generatePlot() {
     gnuplotCode += `set key left\n`;
     gnuplotCode += `set ylabel "${xlabel}"\n`;
     gnuplotCode += `set xlabel "${ylabel}"\n`;
-    gnuplotCode += `plot "${dataFile.name}" using 2:1:xtic(1) with boxes linecolor rgb "${barColor}"\n`;
+    gnuplotCode += `plot "${dataFile.name}" using 2:xtic(1) with boxes linecolor rgb "${barColor}"\n`;
   } else {
     gnuplotCode += `set xlabel "${xlabel}"\n`;
     gnuplotCode += `set ylabel "${ylabel}"\n`;
